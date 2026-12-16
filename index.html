@@ -43,7 +43,7 @@
       />
 
       <button type="button" id="btn-enter" class="enter-btn">
-        Open
+        Login
       </button>
     </section>
 
@@ -56,10 +56,10 @@
           <button type="button" id="tab-storage" class="tab-btn active">Cloud Storage</button>
           <button type="button" id="tab-chat" class="tab-btn">Chat</button>
         </div>
-        <button type="button" id="btn-logout" class="secondary-btn">Lock</button>
+        <button type="button" id="btn-logout" class="secondary-btn">Logout</button>
       </div>
 
-      <!-- Cloud Storage View -->
+      <!-- Cloud Storage View (Admin only) -->
       <div id="view-storage" class="view-panel">
         <div class="storage-toolbar">
           <div class="folder-switch">
@@ -82,6 +82,27 @@
 
       <!-- Chat View -->
       <div id="view-chat" class="view-panel hidden">
+        <!-- Admin-only Add Friend form inside Chat section -->
+        <div id="admin-friend-box" class="admin-friend-box hidden">
+          <div class="admin-friend-title">Add Friend to Chat</div>
+          <form id="add-friend-form" class="add-friend-form">
+            <input
+              type="text"
+              id="friend-username"
+              placeholder="Friend username"
+              required
+            />
+            <input
+              type="text"
+              id="friend-password"
+              placeholder="Friend password"
+              required
+            />
+            <button type="submit" class="primary-btn">Add Friend</button>
+          </form>
+          <p id="friend-msg" class="friend-msg"></p>
+        </div>
+
         <div id="chat-messages" class="chat-messages"></div>
         <form id="chat-form" class="chat-form">
           <input
