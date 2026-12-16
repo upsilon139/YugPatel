@@ -8,28 +8,13 @@
 </head>
 <body>
   <main class="container">
-    <!-- Top Entry Card matching your sketch -->
     <section id="auth-card" class="auth-card">
-      <div class="fields-col">
-        <input
-          type="text"
-          id="username"
-          placeholder="Username"
-          autocomplete="username"
-        />
-        <input
-          type="password"
-          id="password"
-          placeholder="Password"
-          autocomplete="current-password"
-        />
-      </div>
-
-      <div class="modes-col">
+      <!-- Side-by-side mode buttons directly above Username -->
+      <div class="modes-row">
         <button
           type="button"
           id="btn-mode-storage"
-          class="mode-pill active"
+          class="mode-btn active"
           data-mode="storage"
         >
           Cloud Storage
@@ -37,12 +22,25 @@
         <button
           type="button"
           id="btn-mode-chat"
-          class="mode-pill"
+          class="mode-btn"
           data-mode="chat"
         >
           Chat
         </button>
       </div>
+
+      <input
+        type="text"
+        id="username"
+        placeholder="Username"
+        autocomplete="username"
+      />
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        autocomplete="current-password"
+      />
 
       <button type="button" id="btn-enter" class="enter-btn">
         Open
