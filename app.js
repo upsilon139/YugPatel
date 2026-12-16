@@ -1,4 +1,4 @@
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyt9-3yVI7drB7fD95_No81KIWd7rIwrESA69ZWzBUwcD7JKIKNJWw8EY2F61FGcAWASQ/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZbSvqsOmvdFgf0FC-8FoyMQXMSqWAxGBIIioMoHUp17OvHAw8RsDFT7eKicSYxD16Og/exec";
 
 // Cloud Storage is selected by default on load
 let selectedMode = "storage";
