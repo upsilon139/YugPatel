@@ -73,7 +73,6 @@ document.querySelectorAll(".folder-btn").forEach((btn) => {
 });
 
 async function apiPost(payload) {
-  // text/plain avoids CORS preflight issues with Google Apps Script
   const res = await fetch(APPS_SCRIPT_URL, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -128,7 +127,7 @@ async function loadFiles() {
   try {
     const data = await apiPost({ action: "listFiles", folderKey: activeFolder });
     if (!data.ok) {
-      fileListEl.innerHTML = `<li>${data.error}</li>`;
+      fileListEl.innerHTML = `<li>${escapeHtml(data.error)}</li>`;
       return;
     }
     if (!data.files.length) {
@@ -230,4 +229,4 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-                           }
+}
