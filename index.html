@@ -1,1 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drive & Chat Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Top Entry Card matching your sketch -->
+    <section id="auth-card" class="auth-card">
+      <div class="fields-col">
+        <input
+          type="text"
+          id="username"
+          placeholder="Username"
+          autocomplete="username"
+        />
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          autocomplete="current-password"
+        />
+      </div>
 
+      <div class="modes-col">
+        <button
+          type="button"
+          id="btn-mode-storage"
+          class="mode-pill active"
+          data-mode="storage"
+        >
+          Cloud Storage
+        </button>
+        <button
+          type="button"
+          id="btn-mode-chat"
+          class="mode-pill"
+          data-mode="chat"
+        >
+          Chat
+        </button>
+      </div>
+
+      <button type="button" id="btn-enter" class="enter-btn">
+        Open
+      </button>
+    </section>
+
+    <p id="status-msg" class="status-msg"></p>
+
+    <!-- Unlocked Workspace -->
+    <section id="workspace" class="workspace hidden">
+      <div class="workspace-header">
+        <div class="switch-bar">
+          <button type="button" id="tab-storage" class="tab-btn active">Cloud Storage</button>
+          <button type="button" id="tab-chat" class="tab-btn">Chat</button>
+        </div>
+        <button type="button" id="btn-logout" class="secondary-btn">Lock</button>
+      </div>
+
+      <!-- Cloud Storage View -->
+      <div id="view-storage" class="view-panel">
+        <div class="storage-toolbar">
+          <div class="folder-switch">
+            <button type="button" id="folder-1" class="folder-btn active" data-folder="folder1">
+              Storage 1
+            </button>
+            <button type="button" id="folder-2" class="folder-btn" data-folder="folder2">
+              Storage 2
+            </button>
+          </div>
+
+          <div class="upload-group">
+            <input type="file" id="file-input" />
+            <button type="button" id="btn-upload" class="primary-btn">Upload</button>
+          </div>
+        </div>
+
+        <ul id="file-list" class="file-list"></ul>
+      </div>
+
+      <!-- Chat View -->
+      <div id="view-chat" class="view-panel hidden">
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="chat-form" class="chat-form">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Write a message..."
+            required
+          />
+          <button type="submit" class="primary-btn">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
