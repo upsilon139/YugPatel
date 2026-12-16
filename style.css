@@ -54,9 +54,10 @@ body {
 }
 
 .auth-card input,
-.chat-form input {
+.chat-form input,
+.add-friend-form input {
   width: 100%;
-  padding: 13px 15px;
+  padding: 12px 14px;
   font-size: 15px;
   border: 1px solid #334155;
   border-radius: 12px;
@@ -66,12 +67,14 @@ body {
 }
 
 .auth-card input::placeholder,
-.chat-form input::placeholder {
+.chat-form input::placeholder,
+.add-friend-form input::placeholder {
   color: #94a3b8;
 }
 
 .auth-card input:focus,
-.chat-form input:focus {
+.chat-form input:focus,
+.add-friend-form input:focus {
   border-color: #60a5fa;
 }
 
@@ -88,6 +91,7 @@ body {
   background: #1e293b;
   color: #f1f5f9;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .enter-btn {
@@ -183,6 +187,35 @@ body {
   text-decoration: none;
 }
 
+/* Admin-only Add Friend box inside Chat */
+.admin-friend-box {
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid #263042;
+  border-radius: 12px;
+  background: #0b1120;
+}
+
+.admin-friend-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.add-friend-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.friend-msg {
+  margin-top: 8px;
+  min-height: 18px;
+  font-size: 13px;
+  color: #93c5fd;
+}
+
 .chat-messages {
   height: 300px;
   overflow-y: auto;
@@ -212,4 +245,10 @@ body {
 .chat-form {
   display: flex;
   gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .add-friend-form {
+    grid-template-columns: 1fr;
+  }
 }
