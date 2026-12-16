@@ -1,9 +1,10 @@
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqn-an9AM5JA26Ll6HTqsG0LDwFgkbeiigWJ4fs0Liw22dvsqjeresiY--bPj-l9Bv/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyt9-3yVI7drB7fD95_No81KIWd7rIwrESA69ZWzBUwcD7JKIKNJWw8EY2F61FGcAWASQ/exec";
 
 // Cloud Storage is selected by default on load
 let selectedMode = "storage";
 let activeFolder = "folder1";
 let credentials = { username: "", password: "" };
+let currentRole = null;
 let chatTimer = null;
 
 const btnModeStorage = document.getElementById("btn-mode-storage");
@@ -24,6 +25,12 @@ const fileInput = document.getElementById("file-input");
 const btnUpload = document.getElementById("btn-upload");
 const fileListEl = document.getElementById("file-list");
 
+const adminFriendBox = document.getElementById("admin-friend-box");
+const addFriendForm = document.getElementById("add-friend-form");
+const friendUsernameInput = document.getElementById("friend-username");
+const friendPasswordInput = document.getElementById("friend-password");
+const friendMsg = document.getElementById("friend-msg");
+
 const chatMessagesEl = document.getElementById("chat-messages");
 const chatForm = document.getElementById("chat-form");
 const chatInput = document.getElementById("chat-input");
@@ -39,6 +46,11 @@ function setMode(mode) {
 }
 
 function switchWorkspaceTab(mode) {
+  // Chat-only friends can only view Chat
+  if (currentRole !== "admin" && mode === "storage") {
+    mode = "chat";
+  }
+
   selectedMode = mode;
   tabStorage.classList.toggle("active", mode === "storage");
   tabChat.classList.toggle("active", mode === "chat");
@@ -48,8 +60,12 @@ function switchWorkspaceTab(mode) {
   viewStorage.classList.toggle("hidden", mode !== "storage");
   viewChat.classList.toggle("hidden", mode !== "chat");
 
+  // Friend-creation box is only visible inside Chat for admin
+  const showFriendBox = currentRole === "admin" && mode === "chat";
+  adminFriendBox.classList.toggle("hidden", !showFriendBox);
+
   clearInterval(chatTimer);
-  if (mode === "storage") {
+  if (mode === "storage" && currentRole === "admin") {
     loadFiles();
   } else {
     loadMessages();
@@ -95,7 +111,7 @@ btnEnter.addEventListener("click", async () => {
   }
 
   credentials = { username, password };
-  statusMsg.textContent = "Checking credentials...";
+  statusMsg.textContent = "Logging in...";
 
   try {
     const data = await apiPost({ action: "login" });
@@ -104,10 +120,20 @@ btnEnter.addEventListener("click", async () => {
       return;
     }
 
+    currentRole = data.role;
     statusMsg.textContent = "";
     authCard.classList.add("hidden");
     workspace.classList.remove("hidden");
-    switchWorkspaceTab(selectedMode);
+
+    if (currentRole === "admin") {
+      // Admin can enter from either toggle and switch freely between both tabs
+      tabStorage.classList.remove("hidden");
+      switchWorkspaceTab(selectedMode);
+    } else {
+      // Friends only ever get Chat
+      tabStorage.classList.add("hidden");
+      switchWorkspaceTab("chat");
+    }
   } catch (err) {
     statusMsg.textContent = "Connection error: " + err.message;
   }
@@ -116,13 +142,52 @@ btnEnter.addEventListener("click", async () => {
 btnLogout.addEventListener("click", () => {
   clearInterval(chatTimer);
   credentials = { username: "", password: "" };
+  currentRole = null;
   document.getElementById("password").value = "";
+  friendMsg.textContent = "";
+  adminFriendBox.classList.add("hidden");
+  tabStorage.classList.remove("hidden");
   workspace.classList.add("hidden");
   authCard.classList.remove("hidden");
-  statusMsg.textContent = "Locked.";
+  setMode("storage");
+  statusMsg.textContent = "Logged out.";
+});
+
+addFriendForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (currentRole !== "admin") return;
+
+  const friendUsername = friendUsernameInput.value.trim();
+  const friendPassword = friendPasswordInput.value.trim();
+
+  if (!friendUsername || !friendPassword) {
+    friendMsg.textContent = "Enter both friend username and password.";
+    return;
+  }
+
+  friendMsg.textContent = "Saving friend...";
+  try {
+    const data = await apiPost({
+      action: "addFriend",
+      friendUsername,
+      friendPassword
+    });
+
+    if (!data.ok) {
+      friendMsg.textContent = data.error || "Could not add friend.";
+      return;
+    }
+
+    friendUsernameInput.value = "";
+    friendPasswordInput.value = "";
+    friendMsg.textContent = `Added chat-only friend: ${friendUsername}`;
+  } catch (err) {
+    friendMsg.textContent = "Error: " + err.message;
+  }
 });
 
 async function loadFiles() {
+  if (currentRole !== "admin") return;
   fileListEl.innerHTML = "<li>Loading files...</li>";
   try {
     const data = await apiPost({ action: "listFiles", folderKey: activeFolder });
@@ -149,6 +214,10 @@ async function loadFiles() {
 }
 
 btnUpload.addEventListener("click", async () => {
+  if (currentRole !== "admin") {
+    statusMsg.textContent = "Only admin can upload files.";
+    return;
+  }
   const file = fileInput.files[0];
   if (!file) {
     statusMsg.textContent = "Choose a file first.";
